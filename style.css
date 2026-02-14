@@ -1,0 +1,155 @@
+/* 全体の背景を少し落ち着いた色に */
+/* bodyを画面いっぱいの高さにする */
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100vh; /* 画面の高さ100% */
+}
+
+/* メインとサイドバーのコンテナ：入力バー以外の残り全部を使う */
+#app-container {
+    display: flex;
+    flex: 1; 
+    overflow: hidden; /* 画面からはみ出さない */
+}
+
+/* 左側：執筆エリア（スクロール可能にする） */
+#output-container {
+    flex: 3;
+    padding: 40px;
+    overflow-y: auto; 
+    background-color: #f0f4f8;
+}
+
+/* 右側：サイドバー */
+#preview-sidebar {
+    flex: 1;
+    background-color: #ffffff;
+    border-left: 1px solid #d1d9e6;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 入力バー：常に一番下に表示 */
+#input-bar {
+    height: 80px;
+    background-color: #fff;
+    border-top: 1px solid #d1d9e6;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+}
+
+#english-display {
+    max-width: 700px; /* 少し幅を絞って読みやすく */
+    margin: 0 auto;
+    background-color: #ffffff;
+    padding: 40px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05); /* 紙が浮いているような影 */
+    border-radius: 8px;
+    min-height: 80vh; /* 最初から紙の形が見えるように */
+}
+
+/* 追加される文章（一行ずつ）の設定 */
+#english-display p {
+    font-size: 1.25rem;
+    line-height: 2.0;
+    color: #2c3e50;
+    margin: 0;
+    padding: 15px 0;
+    border-bottom: 1px solid #eef2f6; /* 文章ごとの控えめな罫線 */
+}
+
+#japanese-input {
+    width: 100%;
+    max-width: 700px;
+    display: block;
+    margin: 0 auto;
+    padding: 12px 20px;
+    font-size: 1.1rem;
+    border: 2px solid #e0e6ed;
+    border-radius: 25px; /* 丸みをつけて少しモダンに */
+    outline: none;
+    transition: all 0.3s;
+}
+
+#japanese-input:focus {
+    border-color: #3498db; /* フォーカス時に綺麗なブルーに */
+    background-color: #fbfcfe;
+}
+
+/* プレースホルダー */
+.placeholder {
+    color: #bdc3c7;
+    border-bottom: none !important; /* 最初の案内には罫線を引かない */
+}
+
+/* 左からふわっとフェードインするアニメーション */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.fade-in {
+    animation: fadeInUp 0.5s ease-out forwards;
+}
+
+/* 万年筆アイコンのスタイル */
+.loading-pen {
+    display: inline-block;
+    font-size: 1.5rem;
+    margin-left: 10px;
+    animation: penMove 1s infinite alternate;
+}
+
+@keyframes penMove {
+    from { transform: rotate(0deg) translateY(0); }
+    to { transform: rotate(-20deg) translateY(-5px); }
+}
+/* 画面分割用コンテナ */
+#app-container {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* コピーボタン */
+#copy-button {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    transition: background 0.2s;
+}
+
+#copy-button:hover { background-color: #2980b9; }
+
+/* プレビューの中身（少し小さく表示） */
+#mini-map-title {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+#mini-map-content {
+    font-size: 0.6rem; /* 文字を小さく */
+    color: #64748b;
+    line-height: 1.5;
+    white-space: pre-wrap; /* 改行を維持 */
+    overflow-y: auto;
+    opacity: 0.7;
+}
